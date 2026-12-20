@@ -1,0 +1,235 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Properties of a Circle | Arjun Kale</title>
+
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;
+ font-family:Arial,sans-serif;
+ background:linear-gradient(135deg,#e0f2fe,#ede9fe,#fce7f3);
+ color:#172554;
+ text-align:center;
+}
+header{
+ background:linear-gradient(90deg,#4338ca,#7c3aed);
+ color:white;
+ padding:25px 12px;
+}
+header h1{margin:0;font-size:28px}
+header p{margin:9px 0 0}
+main{max-width:1000px;margin:auto;padding:20px}
+.intro{font-size:17px;line-height:1.6}
+.grid{
+ display:grid;
+ grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+ gap:15px;
+ margin-top:25px;
+}
+.card{
+ background:white;
+ border-radius:16px;
+ padding:20px;
+ box-shadow:0 5px 15px #0002;
+ cursor:pointer;
+ border:2px solid transparent;
+ transition:.2s;
+}
+.card:hover{
+ transform:translateY(-4px);
+ border-color:#7c3aed;
+}
+.card h3{color:#5b21b6}
+button{
+ border:0;
+ border-radius:10px;
+ padding:12px 20px;
+ margin:8px;
+ background:#4f46e5;
+ color:white;
+ font-size:15px;
+ cursor:pointer;
+}
+button:hover{background:#312e81}
+#detail{
+ display:none;
+ background:white;
+ border-radius:18px;
+ padding:20px;
+ margin-top:20px;
+ box-shadow:0 5px 18px #0002;
+}
+#diagram{
+ width:100%;
+ max-width:420px;
+ height:auto;
+ margin:10px auto;
+ display:block;
+}
+#description{
+ font-size:18px;
+ line-height:1.7;
+}
+footer{
+ margin-top:35px;
+ padding:20px;
+ background:#172554;
+ color:white;
+ font-size:14px;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+<h1>⭕ Properties of a Circle</h1>
+<p>Explore the Nine Properties of a Circle</p>
+</header>
+
+<main>
+<section id="home">
+<p class="intro">
+Welcome to the world of circles! Select any property below
+to explore its meaning and diagram.
+</p>
+<div class="grid" id="cards"></div>
+</section>
+
+<section id="detail">
+<h2 id="propertyTitle"></h2>
+<svg id="diagram" viewBox="0 0 400 300"
+xmlns="http://www.w3.org/2000/svg"></svg>
+<p id="description"></p>
+<button onclick="goHome()">← Back to Properties</button>
+<button onclick="previousProperty()">Previous</button>
+<button onclick="nextProperty()">Next</button>
+</section>
+</main>
+
+<footer>
+© 2026 Arjun Kale. All rights reserved.
+</footer>
+
+<script>
+const properties = [
+{
+name:"1. Centre",
+desc:"The centre is the fixed point inside a circle. Every point on the circle is at an equal distance from the centre. It is represented by O.",
+draw:`<circle cx="200" cy="145" r="95" fill="#dbeafe" stroke="#2563eb" stroke-width="4"/>
+<circle cx="200" cy="145" r="5" fill="#dc2626"/>
+<text x="212" y="139" font-size="18" fill="#dc2626">O</text>`
+},
+{
+name:"2. Radius",
+desc:"A radius is a line segment joining the centre of a circle to any point on its circumference.",
+draw:`<circle cx="200" cy="145" r="95" fill="#dbeafe" stroke="#2563eb" stroke-width="4"/>
+<line x1="200" y1="145" x2="295" y2="145" stroke="#dc2626" stroke-width="4"/>
+<circle cx="200" cy="145" r="5" fill="#dc2626"/>
+<text x="185" y="135" font-size="17">O</text>
+<text x="244" y="132" font-size="18" fill="#dc2626">r</text>`
+},
+{
+name:"3. Diameter",
+desc:"A diameter is a chord passing through the centre of a circle. It is the longest chord of a circle. Diameter = 2 × Radius.",
+draw:`<circle cx="200" cy="145" r="95" fill="#dbeafe" stroke="#2563eb" stroke-width="4"/>
+<line x1="105" y1="145" x2="295" y2="145" stroke="#dc2626" stroke-width="4"/>
+<circle cx="200" cy="145" r="5" fill="#dc2626"/>
+<text x="190" y="132" font-size="17">O</text>
+<text x="195" y="169" font-size="17" fill="#dc2626">d</text>`
+},
+{
+name:"4. Chord",
+desc:"A chord is a line segment joining any two points on the circumference of a circle.",
+draw:`<circle cx="200" cy="145" r="95" fill="#dbeafe" stroke="#2563eb" stroke-width="4"/>
+<line x1="125" y1="87" x2="275" y2="87" stroke="#dc2626" stroke-width="4"/>
+<circle cx="200" cy="145" r="5" fill="#dc2626"/>
+<text x="190" y="164" font-size="17">O</text>
+<text x="190" y="77" font-size="17" fill="#dc2626">Chord</text>`
+},
+{
+name:"5. Circumference",
+desc:"The circumference is the total distance around the boundary of a circle. Circumference = 2πr.",
+draw:`<circle cx="200" cy="145" r="95" fill="#dbeafe" stroke="#dc2626" stroke-width="6" stroke-dasharray="8 3"/>
+<circle cx="200" cy="145" r="5" fill="#dc2626"/>
+<text x="212" y="137" font-size="17">O</text>
+<text x="200" y="270" text-anchor="middle" font-size="16" fill="#dc2626">Circumference</text>`
+},
+{
+name:"6. Arc",
+desc:"An arc is a part of the circumference of a circle between two points.",
+draw:`<circle cx="200" cy="145" r="95" fill="#dbeafe" stroke="#2563eb" stroke-width="4"/>
+<path d="M105 145 A95 95 0 0 1 295 145" fill="none" stroke="#dc2626" stroke-width="7"/>
+<circle cx="200" cy="145" r="5" fill="#dc2626"/>
+<text x="212" y="164" font-size="17">O</text>
+<text x="185" y="40" font-size="17" fill="#dc2626">Arc</text>`
+},
+{
+name:"7. Sector",
+desc:"A sector is the region enclosed by two radii and the arc between them.",
+draw:`<circle cx="200" cy="145" r="95" fill="#dbeafe" stroke="#2563eb" stroke-width="4"/>
+<path d="M200 145 L200 50 A95 95 0 0 1 295 145 Z" fill="#fca5a5" stroke="#dc2626" stroke-width="3"/>
+<circle cx="200" cy="145" r="5" fill="#dc2626"/>
+<text x="184" y="165" font-size="17">O</text>
+<text x="235" y="110" font-size="17" fill="#991b1b">Sector</text>`
+},
+{
+name:"8. Segment",
+desc:"A segment is the region enclosed by a chord and its corresponding arc.",
+draw:`<circle cx="200" cy="145" r="95" fill="#dbeafe" stroke="#2563eb" stroke-width="4"/>
+<path d="M125 87 A95 95 0 0 0 275 87 L125 87 Z" fill="#fca5a5" stroke="#dc2626" stroke-width="3"/>
+<circle cx="200" cy="145" r="5" fill="#dc2626"/>
+<text x="212" y="164" font-size="17">O</text>
+<text x="185" y="75" font-size="17" fill="#991b1b">Segment</text>`
+},
+{
+name:"9. Semicircle",
+desc:"A semicircle is half of a circle. It is formed by a diameter and half of the circumference.",
+draw:`<circle cx="200" cy="145" r="95" fill="#dbeafe" stroke="#2563eb" stroke-width="4"/>
+<path d="M105 145 A95 95 0 0 1 295 145 L105 145 Z" fill="#fca5a5" stroke="#dc2626" stroke-width="3"/>
+<line x1="105" y1="145" x2="295" y2="145" stroke="#dc2626" stroke-width="3"/>
+<circle cx="200" cy="145" r="5" fill="#dc2626"/>
+<text x="190" y="135" font-size="17">O</text>
+<text x="185" y="75" font-size="17" fill="#991b1b">Semicircle</text>`
+}
+];
+
+let current = 0;
+
+const cards = document.getElementById("cards");
+
+properties.forEach((p,i)=>{
+ const card=document.createElement("div");
+ card.className="card";
+ card.innerHTML=`<h3>${p.name}</h3><p>Click to explore</p>`;
+ card.onclick=()=>showProperty(i);
+ cards.appendChild(card);
+});
+
+function showProperty(i){
+ current=(i+properties.length)%properties.length;
+ const p=properties[current];
+
+ document.getElementById("home").style.display="none";
+ document.getElementById("detail").style.display="block";
+ document.getElementById("propertyTitle").textContent=p.name;
+ document.getElementById("description").textContent=p.desc;
+ document.getElementById("diagram").innerHTML=p.draw;
+ window.scrollTo(0,0);
+}
+
+function goHome(){
+ document.getElementById("detail").style.display="none";
+ document.getElementById("home").style.display="block";
+ window.scrollTo(0,0);
+}
+function nextProperty(){showProperty(current+1)}
+function previousProperty(){showProperty(current-1)}
+</script>
+
+</body>
+</html>
